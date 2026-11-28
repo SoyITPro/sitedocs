@@ -493,99 +493,9 @@ de destino.
 | Administrar Windows remotamente | PowerShell Remoting |
 | Administrar mediante SSH | `ssh` |
 
-## Laboratorio práctico: diagnosticar un controlador de dominio
 
-Vamos a utilizar un escenario habitual en una infraestructura Windows
-Server.
-
-Tenemos un controlador de dominio llamado `DC01.dominio.local` y
-queremos comprobar si podemos establecer conexiones TCP con algunos de
-sus servicios.
-
-Primero, comprobamos la resolución DNS:
-
-```powershell
-Resolve-DnsName DC01.dominio.local
-```
-
-Después, probamos los puertos principales:
-
-```powershell
-$DC = "DC01.dominio.local"
-
-$Services = @(
-    @{Name = "DNS"; Port = 53}
-    @{Name = "Kerberos"; Port = 88}
-    @{Name = "RPC Endpoint Mapper"; Port = 135}
-    @{Name = "LDAP"; Port = 389}
-    @{Name = "SMB"; Port = 445}
-    @{Name = "LDAPS"; Port = 636}
-    @{Name = "Global Catalog"; Port = 3268}
-    @{Name = "Global Catalog SSL"; Port = 3269}
-)
-
-$Report = foreach ($Service in $Services) {
-    $Result = Test-NetConnection `
-        -ComputerName $DC `
-        -Port $Service.Port `
-        -InformationLevel Quiet
-
-    [PSCustomObject]@{
-        Controlador = $DC
-        Servicio    = $Service.Name
-        Puerto      = $Service.Port
-        Resultado   = if ($Result) { "OK" } else { "ERROR" }
-    }
-}
-
-$Report | Format-Table -AutoSize
-```
-
-Este laboratorio permite identificar si se pueden establecer conexiones
-TCP con los puertos indicados. No constituye una validación completa del
-funcionamiento de Active Directory: para ello también hay que revisar
-DNS, los servicios, los registros de eventos y otros requisitos de
-comunicación, incluidos los puertos RPC dinámicos cuando corresponda.
-
-## Conclusiones
-
-Telnet sigue siendo útil para comprender cómo se establece una conexión
-TCP y para realizar pruebas sencillas de conectividad. Sin embargo, su
-uso como herramienta de administración remota no es recomendable debido
-a la ausencia de cifrado.
-
-En Windows, PowerShell ofrece alternativas más completas:
-
--   `Test-NetConnection` permite comprobar puertos TCP y obtener un
-    resultado claro.
--   `Test-Connection` permite comprobar conectividad ICMP.
--   `Resolve-DnsName` ayuda a diagnosticar problemas de resolución DNS.
--   `Get-NetTCPConnection` permite inspeccionar las conexiones TCP
-    locales.
--   `Invoke-WebRequest` permite comprobar respuestas HTTP y HTTPS.
--   PowerShell Remoting y SSH permiten administrar equipos remotamente
-    mediante mecanismos más apropiados.
-
-La próxima vez que una sesión Telnet se quede en una pantalla negra,
-recuerda que eso puede significar que la conexión TCP se estableció y
-que el servicio simplemente no envía información inicial. Para obtener
-una confirmación más clara, utiliza `Test-NetConnection`.
 
 ## 📽️ Video completo
 
 {{< youtube qoExEAmQxMQ >}}
 
-## Documentación oficial
-
--   [Test-NetConnection --- Microsoft
-    Learn](https://learn.microsoft.com/powershell/module/nettcpip/test-netconnection)
--   [Test-Connection --- Microsoft
-    Learn](https://learn.microsoft.com/powershell/module/microsoft.powershell.management/test-connection)
--   [Resolve-DnsName --- Microsoft
-    Learn](https://learn.microsoft.com/powershell/module/dnsclient/resolve-dnsname)
--   [Get-NetTCPConnection --- Microsoft
-    Learn](https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection)
--   [PowerShell Remoting --- Microsoft
-    Learn](https://learn.microsoft.com/powershell/scripting/learn/remoting/)
--   [OpenSSH en Windows --- Microsoft
-    Learn](https://learn.microsoft.com/windows-server/administration/openssh/openssh_overview)

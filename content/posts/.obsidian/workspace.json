@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "2026/buscador-self-hosted-searxng/index.md",
+                "file": "2026/telnet-windows-powershell/index.md",
                 "mode": "source",
                 "source": false
               },
@@ -41,7 +41,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Explorador de archivos"
@@ -183,10 +185,10 @@
   },
   "active": "05beaf7c25821be9",
   "lastOpenFiles": [
+    "2026/buscador-self-hosted-searxng/index.md",
     "2026/atajos-de-teclado-neovim/index.md",
     "2026/atajos-de-teclado-neovim",
     "2026/buscador-self-hosted-searxng/feature.webp",
-    "2026/buscador-self-hosted-searxng/index.md",
     "2026/buscador-self-hosted-searxng/feature.webp.crdownload",
     "2026/bitlocker_yellowkey_tpm_pin_windows_11/index.md",
     "2026/coreutils-llegan-a-windows11/index.md",
